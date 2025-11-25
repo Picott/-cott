@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>πcott | DJ EPK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #00f2fe;
+            --accent-dark: #4facfe;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, var(--accent), var(--accent-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent) 100%);
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(0, 242, 254, 0.5);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background-color: #263346;
+        }
+        /* Print Styles for PDF Generation */
+        @media print {
+            body { background-color: white; color: black; }
+            .no-print { display: none !important; }
+            .card-hover { border: 1px solid #ccc; break-inside: avoid; color: black; background-color: white; }
+            .text-gray-400 { color: #555 !important; }
+            a { text-decoration: none; color: black; }
+            .gradient-text { background: none; -webkit-text-fill-color: black; color: black; }
+            iframe { display: none; } /* Hide players on print */
+            .print-only-link { display: block; font-size: 12px; margin-top: 5px; color: blue; }
+        } 
+        .print-only-link { display: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="text-3xl font-bold tracking-tighter brand-font">
+                    <span class="gradient-text">πcott</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                    <a href="#rendevouz" class="hover:text-cyan-400 transition">Rendevouz</a>
+                    <a href="#dates" class="hover:text-cyan-400 transition">Past Events</a>
+                    <a href="#media" class="hover:text-cyan-400 transition">Media</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+                </div>
+                <!-- Updated Book Now Link -->
+                <a href="mailto:Juandabpicott@gmail.com" class="bg-white text-black px-4 py-2 rounded font-bold text-sm hover:bg-cyan-400 transition">
+                    BOOK NOW
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            
+            <!-- LOGO SECTION -->
+            <!-- Ensure your logo file is named 'logo.png' and is in the same folder as this file -->
+            <div class="mb-8 flex justify-center">
+                 <img src="logo.png" alt="πcott Logo" class="h-48 w-auto object-contain mx-auto drop-shadow-[0_0_15px_rgba(0,242,254,0.3)]">
+            </div>
+
+            <p class="text-cyan-400 tracking-[0.5em] text-sm md:text-base mb-4 uppercase font-bold">Washington D.C. Based</p>
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 brand-font leading-none">
+                <span class="text-white">π</span>cott
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                Open Format. Latin House. Global Sounds. <br> 
+                Co-Founder of <em>Sunday at Backyard</em> Series.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#media" class="btn-primary px-8 py-4 rounded-full text-lg uppercase tracking-wider">
+                    <i class="fas fa-play mr-2"></i> Listen
+                </a>
+                <button onclick="window.print()" class="no-print border border-white/30 hover:bg-white hover:text-black text-white px-8 py-4 rounded-full text-lg uppercase tracking-wider transition">
+                    <i class="fas fa-file-pdf mr-2"></i> Download EPK
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- About / Stats -->
+    <section id="about" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-4xl font-bold mb-4">The <span class="text-cyan-400">Vibe</span></h2>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        <!-- Updated Description -->
+                        <strong class="text-white">πcott</strong> is a DJ based in Washington D.C.. Known for seamless transitions and an ability to read diverse crowds, he bridges the gap between underground electronic beats and high-energy open format.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        From high-end hotel lounges like <strong>Arlo</strong> and <strong>Eaton</strong> to high-volume clubs, πcott delivers a curated sonic experience. As a co-founder of the <strong>Sunday at Backyard</strong> series at Rendevouz, he is actively shaping the culture of Sunday daytime parties in the capital.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="p-4 bg-slate-800 rounded border-l-4 border-cyan-400">
+                            <h4 class="text-xl font-bold">Venues</h4>
+                            <p class="text-sm text-gray-400">Clubs, Lounges, Private</p>
+                        </div>
+                        <div class="p-4 bg-slate-800 rounded border-l-4 border-purple-500">
+                            <h4 class="text-xl font-bold">Style</h4>
+                            <p class="text-sm text-gray-400">Open Format / Latin / House</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Venues List -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                    <h3 class="text-2xl mb-6 border-b border-slate-700 pb-2">Trusted By Venues</h3>
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-2 text-gray-300">
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Artemis</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Mala Fama</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Eaton Radio</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Graffiti Museum</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Public Bar</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Arlo DC</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> 12 After 12</div>
+                        <div class="flex items-center"><i class="fas fa-map-marker-alt text-cyan-400 w-6"></i> Cafe Citron</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature: Rendevouz -->
+    <section id="rendevouz" class="py-20 bg-gradient-to-b from-slate-900 to-indigo-900/20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="bg-cyan-500/10 text-cyan-400 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest">Co-Founder</span>
+                <h2 class="text-5xl font-bold mt-4">Sunday at Backyard</h2>
+                <p class="text-xl text-gray-400 mt-2">Series at Rendevouz</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Vol 1 -->
+                <div class="card-hover bg-slate-800 rounded-xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-white/10 px-3 py-1 rounded-bl-xl text-xs font-bold">VOL 1</div>
+                    <div class="h-12 w-12 bg-cyan-500 rounded-full flex items-center justify-center mb-4 text-black font-bold text-xl">R</div>
+                    <h3 class="text-xl font-bold mb-2">The Beginning</h3>
+                    <p class="text-gray-400 text-sm mb-6">Sunday at Backyard</p>
+                    <a href="https://www.instagram.com/p/DIkeXkcttXs/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-bold text-sm uppercase flex items-center group-hover:underline">
+                        View Event <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Vol 2 -->
+                <div class="card-hover bg-slate-800 rounded-xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-white/10 px-3 py-1 rounded-bl-xl text-xs font-bold">VOL 2</div>
+                    <div class="h-12 w-12 bg-cyan-500 rounded-full flex items-center justify-center mb-4 text-black font-bold text-xl">R</div>
+                    <h3 class="text-xl font-bold mb-2">Momentum</h3>
+                    <p class="text-gray-400 text-sm mb-6">Sunday at Backyard</p>
+                    <a href="https://www.instagram.com/p/DJ5HfGhNQ-n/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-bold text-sm uppercase flex items-center group-hover:underline">
+                        View Event <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Vol 3 -->
+                <div class="card-hover bg-slate-800 rounded-xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-white/10 px-3 py-1 rounded-bl-xl text-xs font-bold">VOL 3</div>
+                    <div class="h-12 w-12 bg-cyan-500 rounded-full flex items-center justify-center mb-4 text-black font-bold text-xl">R</div>
+                    <h3 class="text-xl font-bold mb-2">The Vibe</h3>
+                    <p class="text-gray-400 text-sm mb-6">Sunday at Backyard</p>
+                    <a href="https://www.instagram.com/p/DLFhRMixsD4/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-bold text-sm uppercase flex items-center group-hover:underline">
+                        View Event <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Vol 4 -->
+                <div class="card-hover bg-slate-800 rounded-xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-white/10 px-3 py-1 rounded-bl-xl text-xs font-bold">VOL 4</div>
+                    <div class="h-12 w-12 bg-cyan-500 rounded-full flex items-center justify-center mb-4 text-black font-bold text-xl">R</div>
+                    <h3 class="text-xl font-bold mb-2">Consistency</h3>
+                    <p class="text-gray-400 text-sm mb-6">Sunday at Backyard</p>
+                    <a href="https://www.instagram.com/p/DOe9SJakd3m/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-bold text-sm uppercase flex items-center group-hover:underline">
+                        View Event <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Events Grid -->
+    <section id="dates" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center">Recent <span class="text-cyan-400">Highlights</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Naughty or Nice</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">ARTEMIS</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Holiday Special Event. High energy set.</p>
+                        <a href="https://www.instagram.com/p/DElUJINpEwf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> Event Flyer
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Dia de los Muertos</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">SPECIAL</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Themed night. Latin & Global House.</p>
+                        <a href="https://www.instagram.com/p/DB9KYCjPkOf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> Event Flyer
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Mala Fama</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">CLUB</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Live set at one of DC's hottest spots.</p>
+                        <a href="https://www.instagram.com/p/C-1T1V1tWgj/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> Event Flyer
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Eaton Radio</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">RADIO</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Live broadcast session. Deep cuts.</p>
+                        <a href="https://www.instagram.com/p/C_oiSDUplOD/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> View Set
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Graffiti Museum</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">CULTURE</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Art & Music collision.</p>
+                        <a href="https://www.instagram.com/p/DAd0mBuJcvM/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> Event Flyer
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Public Bar</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">LOUNGE</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Open format night.</p>
+                        <a href="https://www.instagram.com/p/DKkWn32JBwe/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> Event Flyer
+                        </a>
+                    </div>
+                </div>
+                 <!-- Item -->
+                 <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700 hover:border-cyan-400 transition group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Arlo DC</h3>
+                            <span class="text-xs font-mono text-cyan-400 border border-cyan-400 px-2 py-1 rounded">HOTEL</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Sophisticated lounge vibes.</p>
+                        <a href="https://www.instagram.com/p/DQNROcEkSau/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-white bg-slate-700 hover:bg-cyan-600 px-4 py-2 rounded text-sm transition">
+                            <i class="fab fa-instagram mr-2"></i> Event Flyer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center">Sounds & <span class="text-cyan-400">Visuals</span></h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- YouTube Sampler (Replaced SoundCloud) -->
+                <div>
+                    <h3 class="text-2xl mb-6 flex items-center"><i class="fab fa-youtube text-red-500 mr-3"></i> Featured Sampler</h3>
+                    <div class="w-full h-[400px] bg-black rounded-lg overflow-hidden shadow-2xl relative">
+                         <!-- Standard YouTube Embed -->
+                         <iframe width="100%" height="400" src="https://www.youtube.com/embed/24z0-0wNnIU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <a href="https://music.youtube.com/watch?v=24z0-0wNnIU" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition">
+                            <i class="fas fa-play mr-2"></i> Listen on YouTube Music
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Studio Reels -->
+                <div>
+                    <h3 class="text-2xl mb-6 flex items-center"><i class="fas fa-video text-cyan-400 mr-3"></i> Studio Sessions</h3>
+                    <div class="space-y-4">
+                        <!-- Reel 1 -->
+                        <a href="https://www.instagram.com/reel/DNLoU1Lpo4v/" target="_blank" rel="noopener noreferrer" class="block group">
+                            <div class="bg-slate-700 p-4 rounded-lg flex items-center hover:bg-slate-600 transition">
+                                <div class="h-12 w-12 bg-purple-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition">
+                                    <i class="fas fa-play text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Jamming In The Studio I</h4>
+                                    <p class="text-sm text-gray-400">Watch Reel on Instagram</p>
+                                </div>
+                                <div class="ml-auto">
+                                    <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- Reel 2 -->
+                        <a href="https://www.instagram.com/reel/DOJTnlWkTBH/" target="_blank" rel="noopener noreferrer" class="block group">
+                            <div class="bg-slate-700 p-4 rounded-lg flex items-center hover:bg-slate-600 transition">
+                                <div class="h-12 w-12 bg-purple-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition">
+                                    <i class="fas fa-play text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Jamming In The Studio II</h4>
+                                    <p class="text-sm text-gray-400">Watch Reel on Instagram</p>
+                                </div>
+                                <div class="ml-auto">
+                                    <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- Reel 3 -->
+                        <a href="https://www.instagram.com/reel/DOgZd8fkX9R/" target="_blank" rel="noopener noreferrer" class="block group">
+                            <div class="bg-slate-700 p-4 rounded-lg flex items-center hover:bg-slate-600 transition">
+                                <div class="h-12 w-12 bg-purple-600 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition">
+                                    <i class="fas fa-play text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Jamming In The Studio III</h4>
+                                    <p class="text-sm text-gray-400">Watch Reel on Instagram</p>
+                                </div>
+                                <div class="ml-auto">
+                                    <i class="fas fa-external-link-alt text-gray-500 group-hover:text-white"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-black py-20 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-5xl font-bold mb-8 text-white brand-font">BOOK <span class="gradient-text">πcott</span></h2>
+            <p class="text-xl text-gray-400 mb-12">Available for Club Residencies, Private Events, and Festivals.</p>
+            
+            <a href="mailto:Juandabpicott@gmail.com" class="btn-primary px-10 py-5 rounded-full text-xl uppercase tracking-wider inline-block mb-12">
+                Contact Management
+            </a>
+
+            <!-- Updated Social Links -->
+            <div class="flex justify-center space-x-8 text-3xl">
+                <a href="https://www.instagram.com/juanbpicott/" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-pink-500 transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://soundcloud.com/juan-b-picott" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-orange-500 transition"><i class="fab fa-soundcloud"></i></a>
+                <a href="https://open.spotify.com/intl-es/track/6GXp9FzVJpgjRVvrfr4rP3" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-green-500 transition"><i class="fab fa-spotify"></i></a>
+            </div>
+            
+            <p class="mt-12 text-sm text-gray-600">© 2025 πcott. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
